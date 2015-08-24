@@ -1,4 +1,8 @@
-## makeScroll()【canvasタグを生成】
+##概要
+canvasタグの使い勝手を良くするためにスクロールというオブジェクトに置き換えてます
+
+
+## makeScroll()【canvasタグを生成 & スクロールを登録】
 `makeScroll(string スクロール名, bool 表示フラグ(VIEWMUTIの拡大が適応));`
 ```
 makeScroll('screen', true); //最終的に表示されるcanvas(VIEWMULTIが適応された形)
@@ -13,7 +17,7 @@ makeScroll()はCanvasScrollオブジェクトを生成しcanvasScrollBundleに�
 
 ***
 
-## scrollByName()【canvasを取得】
+## scrollByName()【スクロールを取得】
 `CanvasScroll scrollByName(string スクロール名)`
 ```
 var scr = scrollByName('screen');
@@ -33,5 +37,15 @@ scrollByName('screen').clear([0, 0, 0, 255]);
 
 //透明色で全体をクリア(nullを指定)
 scrollByName('screen').clear();
-
 ```
+
+
+***
+
+##  CanvasScroll.dtawTo()【スクロールを合成】
+`CanvasScroll.dtawTo(CanvasScroll 合成先スクロール, x 位置, y 位置)`
+```
+//bg1をviewのx:32,y:16の位置に合成
+scrollByName('bg1').drawTo(scrollByName('view'), 32, 16);
+```
+
