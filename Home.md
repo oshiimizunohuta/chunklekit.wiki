@@ -1,3 +1,4 @@
+<style>body{font-size:1.1em;}</style>
 # Chunkle Kit 【Javascript レトロ風ゲーム用ライブラリ】
 
 ## なにができるの？
