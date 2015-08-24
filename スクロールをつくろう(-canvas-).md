@@ -1,4 +1,5 @@
 ## makeScroll()【canvasタグを生成】
+`makeScroll(string スクロール名, bool 表示フラグ(VIEWMUTIの拡大が適応));`
 ```
 makeScroll('screen', true); //最終的に表示されるcanvas(VIEWMULTIが適応された形)
 makeScroll('view', false); //bgとspriteを合成
@@ -6,19 +7,31 @@ makeScroll('bg1', false); //背景用1
 makeScroll('bg2', false); //背景用2
 makeScroll('sprite', false); //スプライト貼り付け用
 ```
-
+**最低でも'screen'と'view'は必須です。**  
 makeScroll()はCanvasScrollオブジェクトを生成しcanvasScrollBundleに登録されます。  
-`makeScroll(string スクロール名 bool 表示フラグ(VIEWMUTIの拡大が適応));`
 
+
+***
 
 ## scrollByName()【canvasを取得】
+`CanvasScroll scrollByName(string スクロール名)`
 ```
 var scr = scrollByName('screen');
 ```
 scrollByName()はCanvasScrollオブジェクトをcanvasScrollBundleから取得します。  
-`scrollByName(string スクロール名)`
 
-##  CanvasScroll.clear()【canvasの内容を指定色でクリア】
+***
+
+##  CanvasScroll.clear()【指定色で指定範囲をクリア】
+`CanvasScroll.clear(Array 色:RGBA, Rect 範囲)`
 ```
+//白で左上に16*16pxの範囲でクリア
+scrollByName('screen').clear([255, 255, 255, 255], makeRect(0, 0, 16, 16));
+
+//黒で全体をクリア
+scrollByName('screen').clear([0, 0, 0, 255]);
+
+//透明色で全体をクリア(nullを指定)
+scrollByName('screen').clear();
 
 ```
