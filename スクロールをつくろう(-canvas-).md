@@ -1,6 +1,7 @@
 ##概要
 canvasタグの使い勝手を良くするためにスクロールというオブジェクトに置き換えてます
 
+***
 
 ## makeScroll()【canvasタグを生成 & スクロールを登録】
 `makeScroll(string スクロール名, bool 表示フラグ(VIEWMUTIの拡大が適応));`
